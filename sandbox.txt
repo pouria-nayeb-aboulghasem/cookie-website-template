@@ -1,0 +1,21 @@
+  --first-color <=> --primary-color
+  --first-color-alt <=> --primary-color-alt
+  --first-color-light <=> --secondary-color
+  --first-color-lighten <=> --secondary-color-alt
+
+  --body-font <=> --ff-dm-sans
+  --second-font <=> --ff-bagel-fat-one
+
+  --biggest-font-size <=> --fs-5xl
+  --bigger-font-size <=> --fs-4xl
+  --big-font-size <=> --fs-3xl
+  --h1-font-size <=> --fs-2xl
+  --h2-font-size <=> --fs-xl
+  --h3-font-size <=> --fs-lg
+  --normal-font-size <=> --fs-md 
+  --small-font-size <=> --fs-sm
+  --smaller-font-size <=> --fs-xs
+
+  --font-regular <=> --fw-regular
+  --font-medium <=> --fw-medium
+  --font-semi-bold <=> --fw-semibold

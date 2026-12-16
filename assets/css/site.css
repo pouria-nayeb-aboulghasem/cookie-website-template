@@ -1,0 +1,511 @@
+/* typography */
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+:root {
+  /* box-model: height */
+  --header-height: 3.5rem;
+
+  /* color & theme */
+  --primary-color: hsl(342, 61%, 30%);
+  --primary-color-alt: hsl(344, 63%, 23%);
+  --secondary-color: hsl(30, 49%, 58%);
+  --secondary-color-alt: hsl(36, 58%, 87%);
+  --title-color: hsl(17, 43%, 16%);
+  --text-color: hsl(22, 22%, 35%);
+  --text-color-alt: hsl(27, 17%, 55%);
+  --body-color: hsl(38, 61%, 92%);
+  --container-color: hsl(36, 100%, 96%);
+
+  /* typography: font family */
+  --ff-dm-sans: "DM Sans", sans-serif;
+  --ff-bagel-fat-one: "Bagel Fat One", sans-serif;
+
+  /* typography: font size */
+  --fs-5xl: 3.5rem;
+  --fs-4xl: 2rem;
+  --fs-3xl: 1.5rem;
+  --fs-2xl: 1.5rem;
+  --fs-xl: 1.25rem;
+  --fs-lg: 1rem;
+  --fs-md: 0.938rem;
+  --fs-sm: 0.813rem;
+  --fs-xs: 0.75rem;
+
+  /* typography: font weight */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semi-bold: 600;
+
+  /* box-model: spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+
+  /* positioning: z-index */
+  --zi-overlay-middle: 10;
+  --zi-overlay-top: 100;
+}
+
+/* breakpoint: desktop */
+@media screen and (min-width: 1150px) {
+  :root {
+    /* typography: font size */
+    --fs-5xl: 7rem;
+    --fs-4xl: 3.5rem;
+    --fs-3xl: 2.25rem;
+    --fs-2xl: 2.25rem;
+    --fs-xl: 1.5rem;
+    --fs-lg: 1.25rem;
+    --fs-md: 1rem;
+    --fs-sm: 0.875rem;
+    --fs-xs: 0.813rem;
+  }
+}
+
+/* base */
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--body-color);
+  color: var(--text-color);
+}
+
+body,
+input,
+button {
+  font-family: var(--ff-dm-sans);
+  font-size: var(--fs-md);
+}
+
+input,
+button {
+  background: none;
+  border: none;
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--title-color);
+  font-family: var(--ff-bagel-fat-one);
+  font-weight: var(--fw-regular);
+  line-height: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* utils */
+
+.container {
+  width: 100%;
+  padding-inline: var(--space-2);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.section {
+  padding-block: 5rem 1rem;
+}
+
+.section__title {
+  font-size: var(--fs-4xl);
+  line-height: 100%;
+  margin-bottom: var(--space-3);
+  text-align: center;
+}
+
+.section__subtitle {
+  color: var(--primary-color);
+  display: block;
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-1);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.main {
+  overflow: hidden;
+}
+
+.button {
+  display: inline-flex;
+  gap: var(--space-1);
+  background-color: var(--primary-color);
+  color: var(--secondary-color-alt);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--space-5);
+  font-weight: var(--fw-semi-bold);
+  transition: all 0.4s;
+}
+
+.button:hover {
+  background-color: var(--secondary-color-alt);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.button i {
+  transition: transform 0.4s;
+}
+
+.button:hover i {
+  transform: translateX(0.25rem);
+}
+
+.button-ghost {
+  background-color: var(--secondary-color-alt);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.button-ghost:hover {
+  background-color: var(--primary-color);
+  color: var(--secondary-color-alt);
+}
+
+/* breakpoint: desktop */
+@media screen and (min-width: 1150px) {
+  .container {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: 7rem 2rem;
+  }
+}
+
+/* header */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+}
+
+.header.active {
+  background-color: var(--body-color);
+  z-index: var(--zi-overlay-top);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+.nav__logo {
+  font-family: var(--ff-bagel-fat-one);
+  font-size: var(--fs-xl);
+  color: var(--primary-color);
+  transition: color 0.4s;
+}
+
+.nav__logo:hover {
+  color: var(--primary-color-alt);
+}
+
+.nav__menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 320px;
+  background-color: var(--primary-color);
+  height: 100%;
+  transition: right 0.4s;
+}
+
+.nav__menu.active {
+  right: 0;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-family: var(--ff-bagel-fat-one);
+  padding-top: 6rem;
+  padding-left: var(--space-4);
+  list-style-type: disc;
+  list-style-position: inside;
+}
+
+.nav__item::marker {
+  font-size: var(--fs-xl);
+  color: var(--body-color);
+}
+
+.nav__link {
+  color: var(--body-color);
+  font-size: var(--fs-2xl);
+}
+
+.nav__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-3);
+  color: var(--body-color);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semi-bold);
+  cursor: pointer;
+}
+
+.nav__open {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semi-bold);
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+/* breakpoint: feature phone */
+@media screen and (max-width: 350px) {
+  .nav__menu {
+    width: 256px;
+  }
+}
+
+/* breakpoint: desktop */
+@media screen and (min-width: 768px) {
+  .header {
+    height: calc(var(--header-height) + 2rem);
+  }
+
+  .nav__menu {
+    position: initial;
+    top: initial;
+    right: initial;
+    width: initial;
+    background-color: transparent;
+    height: 100%;
+  }
+
+  .nav__list {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    padding: initial;
+    height: 100%;
+  }
+
+  .nav__item::marker {
+    font-size: var(--fs-lg);
+    color: var(--secondary-color-alt);
+  }
+
+  .nav__link {
+    color: var(--primary-color);
+    font-size: var(--fs-xl);
+    transition: color 0.4s;
+  }
+
+  .nav__link:hover {
+    color: var(--primary-color-alt);
+  }
+
+  .nav__close,
+  .nav__open {
+    display: none;
+  }
+}
+
+/* home */
+
+.home__content {
+  gap: 3rem;
+}
+
+.home__data {
+  text-align: center;
+}
+
+.home__rate {
+  display: inline-flex;
+  justify-content: center;
+  gap: var(--space-1);
+  background-color: var(--secondary-color-alt);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4rem;
+}
+
+.home__rate i {
+  color: var(--secondary-color);
+}
+
+.home__rate p {
+  font-size: var(--fs-sm);
+}
+
+.home__title {
+  font-size: var(--fs-5xl);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.home__title span {
+  color: var(--primary-color);
+}
+
+.home__description {
+  margin-bottom: var(--space-4);
+}
+
+.home__cta {
+  display: inline-flex;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.home__figure {
+  position: relative;
+  justify-self: center;
+}
+
+.home__cookie {
+  position: absolute;
+  width: 128px;
+}
+
+.home__cookie--1 {
+  bottom: 6rem;
+  left: 0;
+}
+
+.home__cookie--2 {
+  bottom: 6rem;
+  left: 4.5rem;
+}
+
+.home__cookie--3 {
+  bottom: 6rem;
+  right: 0;
+}
+
+.home__cookie--4 {
+  bottom: 1rem;
+  right: 1rem;
+}
+
+.home__cookie--5 {
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.home__bag {
+  position: relative;
+  width: 256px;
+  filter: drop-shadow(8px 16px 28px hsla(38, 60%, 32%, 0.3));
+}
+
+/* breakpoint: tablet */
+@media screen and (min-width: 512px) {
+  .home__container {
+    margin-top: var(--space-5);
+  }
+
+  .home__description {
+    width: 100%;
+    max-width: 512px;
+    margin-inline: auto;
+  }
+
+  .home__cookie {
+    width: 210px;
+  }
+
+  .home__cookie--1 {
+    bottom: 10rem;
+    left: 2rem;
+  }
+
+  .home__cookie--2 {
+    bottom: 10rem;
+    left: 9rem;
+  }
+
+  .home__cookie--3 {
+    bottom: 10rem;
+  }
+
+  .home__cookie--4 {
+    bottom: 2rem;
+    right: 4rem;
+  }
+
+  .home__cookie--5 {
+    bottom: 2rem;
+    left: 3rem;
+  }
+
+  .home__bag {
+    width: 450px;
+  }
+}
+
+/* breakpoint: desktop */
+@media screen and (min-width: 1150px) {
+  .home__content {
+    grid-template-columns: 600px 400px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .home__description {
+    width: initial;
+    max-width: 470px;
+    margin-inline: initial;
+    margin-top: var(--space-5);
+  }
+
+  .home__data {
+    text-align: initial;
+  }
+
+  .home__cookie {
+    width: 190px;
+  }
+
+  .home__cookie--4 {
+    right: 2rem;
+  }
+
+  .home__cookie--5 {
+    left: 1rem;
+  }
+
+  .home__bag {
+    width: 400px;
+  }
+}
