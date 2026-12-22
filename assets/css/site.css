@@ -732,6 +732,12 @@ img {
   color: var(--secondary-color);
 }
 
+.product__access {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
+/* breakpoint: tablet */
 @media screen and (min-width: 768px) {
   .product__list {
     grid-template-columns: repeat(2, 1fr);
@@ -739,6 +745,7 @@ img {
   }
 }
 
+/* breakpoint: desktop */
 @media screen and (min-width: 1150px) {
   .product__list {
     grid-template-columns: repeat(3, 1fr);
