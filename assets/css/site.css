@@ -200,11 +200,6 @@ img {
   .section {
     padding-block: 7rem 2rem;
   }
-
-  .section__subtitle,
-  .section__title {
-    text-align: initial;
-  }
 }
 
 /* header */
@@ -520,16 +515,6 @@ img {
   text-align: center;
 }
 
-.feature__subtitle {
-  color: var(--primary-color);
-  display: inline-block;
-  margin-bottom: var(--space-1);
-}
-
-.feature__title {
-  font-size: var(--fs-4xl);
-}
-
 .feature__list {
   margin-top: 7.5rem;
   justify-content: center;
@@ -664,10 +649,16 @@ img {
   text-align: center;
 }
 
+/* breakpoint: desktop */
 @media screen and (min-width: 1150px) {
   .about__content {
     grid-template-columns: repeat(2, 1fr);
     align-items: center;
+  }
+
+  .about__subtitle,
+  .about__title {
+    text-align: initial;
   }
 
   .about__description {
@@ -688,4 +679,3 @@ img {
     text-align: initial;
   }
 }
-
