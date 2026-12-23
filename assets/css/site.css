@@ -751,3 +751,61 @@ img {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* contact */
+
+.contact__grid {
+  margin-top: 4rem;
+  gap: var(--space-5);
+}
+
+.contact__list {
+  width: 100%;
+  max-width: 512px;
+  margin-inline: auto;
+  gap: var(--space-2);
+}
+
+.contact__item {
+  background-color: var(--container-color);
+  padding: var(--space-3);
+  border-radius: var(--space-3);
+  grid-template-columns: 48px 1fr;
+}
+
+.contact__icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: var(--fs-3xl);
+  color: var(--primary-color);
+}
+
+.contact__info {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.contact__info h3 {
+  color: var(--primary-color);
+}
+
+.contact__info a {
+  color: var(--text-color);
+}
+
+.contact__location {
+  width: 100%;
+  max-width: 512px;
+  height: 360px;
+  margin-inline: auto;
+}
+
+.contact__location iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--space-3);
+}
