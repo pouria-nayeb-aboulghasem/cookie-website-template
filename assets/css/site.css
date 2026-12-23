@@ -810,6 +810,11 @@ img {
   border-radius: var(--space-3);
 }
 
+.contact__cta {
+  margin-top: var(--space-3);
+  text-align: center;
+}
+
 /* breakpoint: desktop */
 @media screen and (min-width: 1150px) {
   .contact__grid {
@@ -819,5 +824,9 @@ img {
   .contact__location {
     max-width: initial;
     height: 100%;
+  }
+
+  .contact__cta {
+    text-align: initial;
   }
 }
