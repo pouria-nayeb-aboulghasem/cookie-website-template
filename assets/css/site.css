@@ -809,3 +809,15 @@ img {
   object-fit: cover;
   border-radius: var(--space-3);
 }
+
+/* breakpoint: desktop */
+@media screen and (min-width: 1150px) {
+  .contact__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact__location {
+    max-width: initial;
+    height: 100%;
+  }
+}
