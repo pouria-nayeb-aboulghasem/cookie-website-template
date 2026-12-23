@@ -835,6 +835,7 @@ img {
 .footer {
   background-color: var(--primary-color);
   color: var(--body-color);
+  margin-top: 5rem;
 }
 
 .footer h3 {
@@ -905,6 +906,10 @@ img {
 
 /* breakpoint: desktop */
 @media screen and (min-width: 1150px) {
+  .footer {
+    margin-top: 7rem;
+  }
+
   .footer__grid {
     grid-template-columns: 2fr 1fr 1fr 1fr;
   }
